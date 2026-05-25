@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgriMitra AI - Your AI-powered agriculture assistant for crop disease detection, weather intelligence, and sustainable farming guidance.">
+  <title>AgriMitra AI — Smart Agriculture Assistant</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+
+  <!-- Background Particles -->
+  <div class="bg-particles">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Top Header -->
+  <header class="top-header">
+    <div class="logo">
+      <span class="logo-icon">🌱</span>
+      <span class="logo-text" data-i18n="appName">AgriMitra AI</span>
+    </div>
+    <div class="header-actions">
+      <div class="lang-selector">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="hi">हि</button>
+        <button class="lang-btn" data-lang="te">తె</button>
+      </div>
+      <button class="btn-icon" id="headerThemeBtn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <!-- ==================== HOME ==================== -->
+  <section id="home" class="section active">
+    <div class="hero">
+      <div class="hero-emoji">🌾</div>
+      <h1 data-i18n="tagline">Your AI-Powered Agriculture & Environmental Assistant</h1>
+      <p data-i18n="heroDesc">Analyze crops, detect diseases, get weather-smart farming advice, and chat with your personal farming assistant.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-nav="analyzer">
+          <span>📸</span> <span data-i18n="scanCrop">Scan Crop</span>
+        </button>
+        <button class="btn btn-secondary" data-nav="weather">
+          <span>🌦️</span> <span data-i18n="checkWeather">Check Weather</span>
+        </button>
+      </div>
+      <div class="quick-actions">
+        <div class="quick-action card" data-section="analyzer">
+          <span class="qa-icon">🔬</span>
+          <span class="qa-title" data-i18n="qaCropTitle">Crop Scanner</span>
+          <span class="qa-desc" data-i18n="qaCropDesc">Analyze plant diseases</span>
+        </div>
+        <div class="quick-action card" data-section="weather">
+          <span class="qa-icon">⛅</span>
+          <span class="qa-title" data-i18n="qaWeatherTitle">Weather Intel</span>
+          <span class="qa-desc" data-i18n="qaWeatherDesc">Smart farming forecast</span>
+        </div>
+        <div class="quick-action card" data-section="chat">
+          <span class="qa-icon">💬</span>
+          <span class="qa-title" data-i18n="qaChatTitle">Farm Chat</span>
+          <span class="qa-desc" data-i18n="qaChatDesc">Ask anything about farming</span>
+        </div>
+        <div class="quick-action card" data-section="settings">
+          <span class="qa-icon">🌿</span>
+          <span class="qa-title" data-i18n="qaEnvTitle">Eco Guide</span>
+          <span class="qa-desc" data-i18n="qaEnvDesc">Sustainability tips</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CROP ANALYZER ==================== -->
+  <section id="analyzer" class="section">
+    <h2 class="section-title" data-i18n="analyzerTitle">Crop Analyzer</h2>
+    <p class="section-subtitle" data-i18n="analyzerSubtitle">Upload or capture a crop/leaf image for AI-powered disease detection</p>
+
+    <div id="uploadZone" class="upload-zone">
+      <div class="upload-icon">📸</div>
+      <div class="upload-text" data-i18n="uploadText">Drop image here or tap to upload</div>
+      <div class="upload-hint" data-i18n="uploadHint">Supports JPG, PNG • Max 10MB</div>
+      <input type="file" id="fileInput" accept="image/*">
+      <div class="upload-actions">
+        <button class="btn btn-secondary btn-sm" id="captureBtn">
+          <span>📷</span> <span data-i18n="captureBtn">Camera</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="imagePreview" class="image-preview">
+      <img id="previewImg" alt="Crop preview">
+      <button id="removeImg" class="remove-img">✕</button>
+    </div>
+
+    <div style="margin-top:16px; text-align:center;">
+      <button id="analyzeBtn" class="btn btn-primary">
+        <span>🔬</span> <span data-i18n="analyzeBtn">Analyze Crop</span>
+      </button>
+    </div>
+
+    <div id="analyzerLoader" class="loader">
+      <div class="loader-spinner"></div>
+      <span class="loader-text" data-i18n="analyzing">Analyzing your crop image...</span>
+    </div>
+
+    <div id="resultContainer" class="result-container">
+      <div class="result-card">
+        <div class="result-header">
+          <span>🌱</span> Analysis Result
+        </div>
+        <div class="result-body" id="resultBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WEATHER ==================== -->
+  <section id="weather" class="section">
+    <h2 class="section-title" data-i18n="weatherTitle">Weather Intelligence</h2>
+    <p class="section-subtitle" data-i18n="weatherSubtitle">Get weather-aware farming guidance for your location</p>
+
+    <div class="weather-search">
+      <input type="text" id="weatherInput" data-i18n="searchPlaceholder" placeholder="Enter city name...">
+      <button class="btn-icon" id="locateMeBtn" title="Use my location">📍</button>
+      <button class="btn btn-primary btn-sm" id="weatherSearchBtn" data-i18n="searchBtn">Search</button>
+    </div>
+
+    <div id="weatherDashboard" class="weather-dashboard" style="display:none;"></div>
+  </section>
+
+  <!-- ==================== CHAT ==================== -->
+  <section id="chat" class="section">
+    <h2 class="section-title" data-i18n="chatTitle">Farm Assistant</h2>
+    <p class="section-subtitle" data-i18n="chatSubtitle">Ask any farming question — crop care, pests, soil, irrigation, and more</p>
+
+    <div class="chat-container">
+      <div id="chatMessages" class="chat-messages">
+        <div id="typingIndicator" class="typing-indicator">
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+        </div>
+      </div>
+      <div class="chat-input-bar">
+        <textarea id="chatInput" rows="1" data-i18n="chatPlaceholder" placeholder="Ask about farming..."></textarea>
+        <button class="chat-send" id="chatSendBtn" title="Send">➤</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SETTINGS ==================== -->
+  <section id="settings" class="section">
+    <h2 class="section-title" data-i18n="settingsTitle">Settings</h2>
+    <p class="section-subtitle" data-i18n="settingsSubtitle">Configure your AgriMitra AI experience</p>
+
+    <div class="settings-group">
+      <h3 data-i18n="apiKeysTitle">🔑 API Keys</h3>
+      <div class="setting-item card">
+        <label data-i18n="geminiKeyLabel">Google Gemini API Key</label>
+        <input type="password" id="geminiKeyInput" placeholder="Enter your Gemini API key">
+        <small style="color:var(--text-muted);font-size:12px;margin-top:4px;display:block;">
+          <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--primary);" data-i18n="geminiKeyHint">Get free key from aistudio.google.com</a>
+        </small>
+      </div>
+      <div class="setting-item card">
+        <label data-i18n="weatherKeyLabel">OpenWeatherMap API Key</label>
+        <input type="password" id="weatherKeyInput" placeholder="Enter your OpenWeatherMap API key">
+        <small style="color:var(--text-muted);font-size:12px;margin-top:4px;display:block;">
+          <a href="https://openweathermap.org/api" target="_blank" style="color:var(--primary);" data-i18n="weatherKeyHint">Get free key from openweathermap.org</a>
+        </small>
+      </div>
+      <div style="text-align:center;margin-top:12px;">
+        <button class="btn btn-primary" id="saveKeysBtn" data-i18n="saveKeys">Save Keys</button>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <h3 data-i18n="prefsTitle">⚙️ Preferences</h3>
+      <div class="card">
+        <div class="toggle-row">
+          <span data-i18n="darkMode">Dark Mode</span>
+          <button class="toggle-switch" id="darkModeToggle"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BOTTOM NAV ==================== -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-section="home">
+      <span class="nav-icon">🏠</span>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" data-section="analyzer">
+      <span class="nav-icon">🔬</span>
+      <span>Scan</span>
+    </button>
+    <button class="nav-item" data-section="weather">
+      <span class="nav-icon">⛅</span>
+      <span>Weather</span>
+    </button>
+    <button class="nav-item" data-section="chat">
+      <span class="nav-icon">💬</span>
+      <span>Chat</span>
+    </button>
+    <button class="nav-item" data-section="settings">
+      <span class="nav-icon">⚙️</span>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="js/i18n.js?v=1.0.1"></script>
+  <script src="js/camera.js?v=1.0.1"></script>
+  <script src="js/weather.js?v=1.0.1"></script>
+  <script src="js/gemini.js?v=1.0.3"></script>
+  <script src="js/app.js?v=1.0.1"></script>
+</body>
+</html>
